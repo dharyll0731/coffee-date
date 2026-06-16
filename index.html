@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Date?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(180deg,#3b2416,#5a3a22,#8b5e3c);
+    font-family:'Press Start 2P', cursive;
+    color:#fff7e6;
+    padding:20px;
+}
+
+.container{
+    text-align:center;
+    padding:40px;
+    background:#4b2e1f;
+    border:6px solid #d2a679;
+    box-shadow:
+        0 0 0 6px #2b1a10,
+        12px 12px 0 #2b1a10;
+    max-width:800px;
+    width:100%;
+}
+
+.coffee{
+    font-size:80px;
+    margin-bottom:20px;
+    animation:bounce 2s infinite;
+}
+
+h1{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+button{
+    font-family:'Press Start 2P', cursive;
+    font-size:12px;
+    padding:15px 25px;
+    border:none;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.yes{
+    background:#7ed957;
+    color:#111;
+    box-shadow:6px 6px 0 #2f6d18;
+}
+
+.no{
+    background:#ff5c5c;
+    color:white;
+    box-shadow:6px 6px 0 #992222;
+}
+
+.date-section{
+    display:none;
+    margin-top:30px;
+}
+
+.date-section p{
+    margin-bottom:20px;
+    font-size:12px;
+}
+
+input[type="date"]{
+    padding:12px;
+    font-size:14px;
+    border:3px solid #d2a679;
+    background:#fff7e6;
+    color:#4b2e1f;
+    margin-bottom:20px;
+}
+
+.confirm{
+    display:block;
+    margin:0 auto;
+    background:#ffd166;
+    color:#222;
+    box-shadow:6px 6px 0 #9a7a2f;
+}
+
+.message{
+    margin-top:25px;
+    line-height:1.8;
+    font-size:12px;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="coffee">☕</div>
+
+    <h1 >
+        Would you be interested in grabbing coffee with me this Saturday?
+    </h1>
+
+    <div class="buttons">
+        <button class="yes" onclick="showDatePicker()">YES</button>
+        <button class="no" id="noBtn">NO</button>
+    </div>
+
+
+    <div class="date-section" id="dateSection">
+        <p>Pick a coffee date ☕</p>
+
+       <input
+  type="email"
+  id="userEmail"
+  placeholder="Enter your email"
+  style="
+    background: #f5e6d3;
+    border: 2px solid #8b5e3c;
+    color: #4b2e1e;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    box-shadow: 0 2px 6px rgba(75, 46, 30, 0.15);
+  "
+>
+        <br><br>
+
+        <input
+            type="date"
+            id="coffeeDate"
+        >
+
+        <br><br>
+
+        <button class="confirm" onclick="confirmDate()">
+            CONFIRM
+        </button>
+    </div>
+
+
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+function showDatePicker(){
+    document.getElementById("dateSection").style.display = "block";
+    document.getElementById("message").innerHTML =
+        "Yay! Choose a date for our coffee adventure ☕";
+}
+
+function confirmDate(){
+    const selectedDate =
+        document.getElementById("coffeeDate").value;
+    
+        var ToEmail = 
+            document.getElementById("userEmail").value
+
+    if(!selectedDate){
+        alert("Please choose a date first ☕");
+        return;
+    }
+
+    const formatted =
+        new Date(selectedDate).toLocaleDateString(
+            "en-US",
+            {
+                weekday:"long",
+                year:"numeric",
+                month:"long",
+                day:"numeric"
+            }
+        );
+
+    document.getElementById("message").innerHTML =
+        `☕ Awesome! Coffee date confirmed for <br><br>
+         <strong>${formatted}</strong><br><br>
+         Can't wait to spend time with you! ❤️`;
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 140);
+    const y = Math.random() * (window.innerHeight - 80);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+</script> 
+
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init({
+    publicKey: "dgn4xoYxodGIriVju"
+});
+
+function confirmDate() {
+    const email =
+        document.getElementById("userEmail").value.trim();
+
+    const selectedDate =
+        document.getElementById("coffeeDate").value;
+
+    if (!email) {
+        alert("Please enter your email ☕");
+        return;
+    }
+
+    if (!selectedDate) {
+        alert("Please choose a date first ☕");
+        return;
+    }
+
+    const formatted =
+        new Date(selectedDate).toLocaleDateString(
+            "en-US",
+            {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }
+        );
+
+    emailjs.send(
+        "service_epuv2nq",
+        "template_ugkb7gd",
+        {
+            user_email: email,
+            selected_date: formatted,
+            message: "Someone accepted your coffee date invitation!"
+        }
+    )
+    .then(() => {
+        document.getElementById("message").innerHTML =
+            `☕ Coffee date confirmed for <br><br>
+            <strong>${formatted}</strong><br><br>
+            Confirmation sent to:<br>
+            <strong>${email}</strong> ❤️`;
+    })
+ .catch((error) => {
+    console.error("EmailJS Error:", error);
+    alert(JSON.stringify(error));
+});
+}
+</script>
+</body>
+</html>
